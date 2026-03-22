@@ -28,7 +28,7 @@ export const calculateStreaks = (completion) => {
         return { current: 0, longest: 0, lastCompletedDate: null };
     }
     
-    // 2.  longest streak 
+    //  longest streak 
     let streak = 0;
     for (let i = 0; i < completionDates.length; i++) {
         const dateStr = completionDates[i];
@@ -44,14 +44,14 @@ export const calculateStreaks = (completion) => {
             if (diffDays === 1) {
                 streak++;
             } else if (diffDays > 1) {
-                streak = 1; // Streak broken because of gap, restart
+                streak = 1; // Streak broken because of gap, 
             }
         }
         maxStreak = Math.max(maxStreak, streak);
     }
     longestStreak = maxStreak;
 
-    // 3. Calculate the current streak (must be consecutive up to today or yesterday)
+    //  Calculate the current streak 
     let currentStreak = 0;
     let tempDate = new Date(); 
 
@@ -63,10 +63,10 @@ export const calculateStreaks = (completion) => {
         // If not completed today, check yesterday
         tempDate.setDate(tempDate.getDate() - 1);
         if (completion[formatDate(tempDate)]) {
-            currentStreak = 1; // Streak is active but not yet marked today
-            tempDate.setDate(tempDate.getDate() - 1); // Move pointer back one more day
+            currentStreak = 1; 
+            tempDate.setDate(tempDate.getDate() - 1); 
         } else {
-            // Streak broken or never started
+//no streak
             return { 
                 current: 0, 
                 longest: longestStreak, 
@@ -75,7 +75,6 @@ export const calculateStreaks = (completion) => {
         }
     }
     
-    // Check backwards consecutively
     while(true) {
         const checkDateStr = formatDate(tempDate);
         if (completion[checkDateStr]) {
