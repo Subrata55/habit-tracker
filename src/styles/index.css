@@ -1,16 +1,31 @@
-/* --- Base Styles --- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+/* --- Modern Sleek Dark Theme --- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --primary-color: #4CAF50; /* Green */
-    --secondary-color: #007BFF; /* Blue */
-    --background-color: #f0f2f5; /* Light Gray Background */
-    --card-background: #ffffff;
-    --text-color: #333;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --radius: 8px;
-    --alert-success: #45a049;
-    --alert-error: #dc3545;
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    --accent-primary: #6366f1; /* Indigo */
+    --accent-primary-hover: #4f46e5;
+    --accent-secondary: #10b981; /* Emerald */
+    
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    
+    --border-color: rgba(255, 255, 255, 0.1);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.4);
+    
+    --radius: 16px;
+    --radius-sm: 8px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -20,10 +35,15 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-primary);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
 .app-container {
@@ -32,74 +52,83 @@ body {
     min-height: 100vh;
 }
 
-/* --- Navigation Bar (Navbar) Fixes --- */
+/* --- Navigation Bar --- */
 .navbar {
-    background-color: var(--card-background);
-    color: var(--text-color);
-    padding: 10px 30px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: var(--glass-border);
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: var(--shadow);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 50;
 }
 
 .logo {
     font-size: 1.8rem;
     font-weight: 700;
     cursor: pointer;
-    color: var(--primary-color);
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin-right: 30px; 
+    letter-spacing: -0.5px;
 }
 
 nav {
     display: flex;
     align-items: center;
-    gap: 10px; 
+    gap: 15px; 
 }
 
 nav a {
     text-decoration: none;
     background: none;
     border: none;
-    color: var(--text-color);
-    padding: 8px 12px;
+    color: var(--text-secondary);
+    padding: 10px 16px;
     cursor: pointer;
     font-size: 1rem;
-    font-weight: 600;
-    border-radius: var(--radius);
-    transition: background-color 0.2s, color 0.2s;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
 }
 
 nav a:hover:not(.active) {
-    background-color: #e0e0e0;
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
 nav .active {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--accent-primary);
+    box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.2);
 }
 
 .logout-button {
-    background-color: var(--alert-error);
-    color: white;
-    padding: 8px 15px;
-    margin-left: 15px; 
-    border: none;
-    border-radius: var(--radius);
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    padding: 10px 20px;
+    margin-left: 20px; 
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-weight: 600;
+    transition: var(--transition);
 }
+
 .logout-button:hover {
-    background-color: #c82333;
+    background-color: var(--danger);
+    color: white;
 }
 
 /* --- Main Content Layout --- */
 .main-content {
     flex-grow: 1;
-    padding: 20px;
+    padding: 40px 20px;
     display: flex;
     justify-content: center;
 }
@@ -107,166 +136,278 @@ nav .active {
 .page-content {
     width: 100%;
     max-width: 1000px; 
-    padding: 30px;
-    background: var(--card-background);
+    padding: 40px;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: var(--glass-border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin-top: 20px;
+    box-shadow: var(--shadow-md);
     position: relative;
     min-height: 400px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* --- Alert Styling --- */
 .alert {
     position: fixed;
-    top: 70px;
+    top: 90px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 12px 20px;
-    border-radius: var(--radius);
+    padding: 15px 25px;
+    border-radius: var(--radius-sm);
     color: white;
-    font-weight: 600;
+    font-weight: 500;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    min-width: 320px;
     text-align: center;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translate(-50%, -20px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
 }
 
 /* --- Forms (Auth and Habit) --- */
 .auth-container, .form-container {
-    padding: 30px;
-    max-width: 400px;
+    padding: 40px;
+    max-width: 450px;
     margin: 50px auto;
-    background: var(--card-background);
+    background: var(--bg-card);
+    border: var(--glass-border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
 }
 
 h2 {
+    margin-bottom: 30px;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.form-group {
     margin-bottom: 20px;
-    color: var(--primary-color);
-    text-align: center;
 }
 
 .form-group label {
-    font-weight: 600;
-    margin-bottom: 5px;
+    font-weight: 500;
+    margin-bottom: 8px;
     display: block;
+    color: var(--text-secondary);
 }
 
-.form-group input {
+.form-group input, .form-group select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: var(--radius);
+    padding: 12px 15px;
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 button {
-    padding: 10px 15px;
+    padding: 12px 20px;
     border: none;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-weight: 600;
-    background-color: var(--primary-color);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--accent-primary);
     color: white;
-    transition: background-color 0.2s;
+    transition: var(--transition);
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(99, 102, 241, 0.2);
 }
 
 button:hover:not(:disabled) {
-    background-color: #45a049;
+    background-color: var(--accent-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 button:disabled {
-    background-color: #a5d6a7;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 .secondary-button {
-    background-color: #ccc;
-    color: var(--text-color);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
 }
+
 .secondary-button:hover:not(:disabled) {
-    background-color: #bbb;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
 }
 
 .link {
-    color: var(--secondary-color);
+    color: var(--accent-primary);
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
 }
 
 /* --- Dashboard Styling --- */
 .dashboard-page h2 {
-    text-align: left;
-    margin-bottom: 25px;
-    font-size: 1.8rem;
+    font-size: 2rem;
+    background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .time-slot-card {
-    background: #f1f8e9; 
-    padding: 20px;
+    background: rgba(30, 41, 59, 0.4);
+    border: var(--glass-border);
+    padding: 25px;
     border-radius: var(--radius);
-    margin-bottom: 20px;
-    border-left: 5px solid var(--primary-color);
+    margin-bottom: 25px;
+    transition: var(--transition);
 }
+
+.time-slot-card:hover {
+    background: rgba(30, 41, 59, 0.6);
+}
+
 .time-slot-card h3 {
-    color: var(--primary-color);
-    margin-bottom: 15px;
-    border-bottom: 1px solid #e0e0e0;
-    padding-bottom: 5px;
-    text-align: left;
+    color: var(--accent-primary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
     font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .habit-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px dashed #e0e0e0;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+
+.habit-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .habit-name {
     flex-grow: 1;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-primary);
 }
 
 .completion-toggle {
-    width: 120px;
-    padding: 8px;
-    margin-right: 20px;
-    background-color: #ff9800; /* Orange for mark done */
-    border-radius: var(--radius);
+    width: 140px;
+    padding: 10px;
+    margin-right: 25px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 30px;
+    box-shadow: none;
+}
+
+.completion-toggle:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
 }
 
 .completion-toggle.completed {
-    background-color: var(--primary-color);
+    background-color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    animation: pulse 1s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
 }
 
 /* --- Streak Badge Styling --- */
 .streak-badge {
     display: flex;
-    gap: 15px;
-    font-size: 0.8rem;
-    text-align: center;
-    font-weight: 600;
-    min-width: 150px;
+    gap: 10px;
+    min-width: 160px;
+    justify-content: flex-end;
 }
+
 .current-streak, .longest-streak {
-    background-color: #e0f2f1;
-    padding: 5px 8px;
-    border-radius: 4px;
-    color: #00796b;
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
     display: flex;
     flex-direction: column;
+    align-items: center;
     line-height: 1.2;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
+
+.current-streak {
+    color: #fbbf24; /* Amber */
+    border-color: rgba(251, 191, 36, 0.2);
+    background-color: rgba(251, 191, 36, 0.05);
+}
+
+.longest-streak {
+    color: #60a5fa; /* Blue */
+    border-color: rgba(96, 165, 250, 0.2);
+    background-color: rgba(96, 165, 250, 0.05);
+}
+
 .badge-label {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: 400;
-    color: #607d8b;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
 }
 
 /* --- Habit Management Page --- */
@@ -274,16 +415,31 @@ button:disabled {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
-    border: 1px solid #eee;
+    padding: 20px;
+    border: var(--glass-border);
     border-radius: var(--radius);
-    margin-bottom: 10px;
-    background-color: #fff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+    background-color: rgba(30, 41, 59, 0.5);
+    transition: var(--transition);
 }
+
+.habit-card:hover {
+    background-color: rgba(30, 41, 59, 0.8);
+    transform: translateY(-2px);
+}
+
 .delete-button {
-    padding: 8px 12px;
+    padding: 8px 16px;
     width: auto;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    box-shadow: none;
+}
+
+.delete-button:hover {
+    background-color: var(--danger);
+    color: white;
 }
 
 /* --- Calendar Styling FIX --- */
@@ -296,145 +452,156 @@ button:disabled {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
 }
+
 .calendar-header button {
-    background: var(--secondary-color);
-    color: white;
-    padding: 10px 15px;
-    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
     width: 150px;
-    border-radius: 20px; /* Pill shape */
+    border-radius: 30px;
+    box-shadow: none;
+}
+
+.calendar-header button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .calendar-grid {
     width: 100%;
-    border: 1px solid #ddd;
+    border: var(--glass-border);
     border-radius: var(--radius);
     overflow: hidden;
-    background: #fff;
+    background: rgba(15, 23, 42, 0.4);
 }
 
 .calendar-row {
-    /* Use Grid Layout: Habit Name (fixed width) + 7 days (equal width) */
     display: grid;
-    grid-template-columns: 180px repeat(7, 1fr);
-    border-bottom: 1px solid #eee;
+    grid-template-columns: 200px repeat(7, 1fr);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.calendar-row:last-child {
+    border-bottom: none;
 }
 
 .header-row {
-    background-color: #e0f0e0; /* Light Green Header */
-    font-weight: 700;
-    text-align: center;
+    background-color: rgba(99, 102, 241, 0.1);
+    font-weight: 600;
 }
 
 .day-col {
-    padding: 10px 5px;
-    border-left: 1px solid #eee;
+    padding: 15px 5px;
+    border-left: 1px solid rgba(255,255,255,0.05);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 60px; /* Ensure a minimum height for cells */
+    min-height: 70px;
 }
 
 .habit-name-col {
-    padding: 10px 15px;
+    padding: 15px 20px;
     text-align: left;
-    font-weight: 600;
-    background-color: #fafafa;
-    border-right: 1px solid #ddd;
+    font-weight: 500;
+    background-color: rgba(30, 41, 59, 0.4);
     align-items: center;
     display: flex;
 }
 
-.day-name { font-size: 0.9rem; color: #555; }
+.day-name { 
+    font-size: 0.85rem; 
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .day-date { 
-    font-size: 1.1rem; 
-    font-weight: 700;
-    color: var(--text-color);
+    font-size: 1.2rem; 
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 2px;
 }
 
 .day-col.today-col {
-    background-color: #c8e6c9; /* Highlight today */
+    background-color: rgba(99, 102, 241, 0.15);
 }
 
 .completion-cell {
     cursor: pointer;
     font-size: 1.5rem;
-    transition: background-color 0.1s;
-    color: #999;
+    transition: var(--transition);
+    color: transparent;
 }
 
 .completion-cell:hover:not(.completed) {
-    background-color: #f0f0f0;
+    background-color: rgba(255,255,255,0.05);
 }
 
 .completion-cell.completed {
-    background-color: #4CAF50; /* Primary Green for completed */
-    color: white;
+    background-color: rgba(16, 185, 129, 0.2); 
+    color: var(--accent-secondary);
     font-weight: 700;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
-}
-.completion-cell.completed:hover {
-    background-color: #45a049;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    position: relative;
 }
 
-/* --- Responsive Design (Mobile First) --- */
+.completion-cell.completed::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.completion-cell.completed:hover {
+    background-color: rgba(16, 185, 129, 0.3);
+}
+
+/* --- Responsive Design --- */
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
-        gap: 10px;
+        padding: 15px;
+        gap: 15px;
     }
+    
+    .logo { margin-right: 0; }
+    
     nav {
         width: 100%;
-        justify-content: space-around;
-    }
-    nav button {
-        padding: 8px 5px;
-        font-size: 0.8rem;
-    }
-    .logout-button {
-        margin-left: 0;
-    }
-    
-    .page-content {
-        padding: 15px;
-    }
-    
-    /* Calendar responsiveness */
-    .calendar-grid {
-        font-size: 0.9rem;
-    }
-    .calendar-row {
-        grid-template-columns: 100px repeat(7, 1fr); /* Narrower habit name col */
-    }
-    .habit-name-col {
-        padding: 8px 5px;
-    }
-    .day-col {
-        padding: 5px 2px;
-    }
-    .calendar-header {
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        flex-wrap: wrap;
     }
-    .calendar-header h2 {
-        flex-basis: 100%;
-        text-align: center;
-        margin: 10px 0;
+    
+    .logout-button { margin-left: 0; }
+    
+    .main-content { padding: 20px 10px; }
+    .page-content { padding: 25px 15px; }
+    
+    .habit-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
     }
-    .calendar-header button {
-        width: 45%;
-        font-size: 0.8rem;
+    
+    .completion-toggle {
+        width: 100%;
+        margin-right: 0;
     }
     
     .streak-badge {
-        flex-direction: column;
-        gap: 5px;
-        min-width: 80px;
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .calendar-row {
+        grid-template-columns: 100px repeat(7, 1fr);
+    }
+    
+    .habit-name-col {
+        padding: 10px 5px;
+        font-size: 0.9rem;
     }
 }
